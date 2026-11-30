@@ -43,7 +43,7 @@ No default shortcut creates a session: go through the `P :` prompt.
 
 | Action | Key |
 |--------|-----|
-| Split side by side | `P \|` |
+| Split side by side | `P \|`, `P \`, `P <` or `P >` |
 | Split top / bottom | `P -` |
 | Move (no prefix) | `Alt-h/j/k/l` or `Alt-arrows` |
 | Last pane | `P ;` |

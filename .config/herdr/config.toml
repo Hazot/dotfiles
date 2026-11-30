@@ -22,7 +22,7 @@ previous_tab = ["prefix+p", "prefix+ctrl+p", "prefix+ctrl+b"]
 
 # Splits. tmux: | and % side by side, - and " stacked (herdr defaults v and - kept)
 # Same as | for a side-by-side split: > is shift+< on a French Canadian keyboard
-split_vertical = ["prefix+v", "prefix+|", "prefix+%", "prefix+>"]
+split_vertical = ["prefix+v", "prefix+|", "prefix+%", "prefix+>", "prefix+\\", "prefix+<"]
 split_horizontal = ["prefix+minus", "prefix+\""]
 
 # Renames. tmux: , renames the window, $ renames the session
