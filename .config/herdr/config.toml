@@ -79,7 +79,6 @@ delivery = "system"
 [ui]
 status_indicators = "symbols"
 # Layout "Recommended" from the layout lab (~/.config/herdr/layout-lab/6-recommended.toml)
-sidebar_width = 26
 agent_panel_sort = "priority"
 pane_gaps = false
 pane_outer_borders = false
