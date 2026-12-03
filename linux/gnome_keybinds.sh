@@ -50,9 +50,35 @@ gsettings set org.gnome.shell.keybindings show-screenshot-ui "['<Shift><Super>s'
 gsettings set org.gnome.shell.keybindings focus-active-notification "[]"
 gsettings set org.gnome.shell.keybindings toggle-message-tray "['<Super>n', '<Super>m']"
 
-# Super+V: GPaste clipboard history (default Ctrl+Alt+H)
+# Super+V and Super+Ctrl+Shift+V: GPaste clipboard history menu (panel popup)
+# GPaste's own shortcuts (show-history, launch-ui) don't work on Wayland: GNOME 45+
+# refuses GPaste's GrabAccelerators call ("GrabAccelerators is not allowed" in
+# journalctl --user), so GPaste falls back to X11 grabs that only fire while an
+# XWayland app has focus (never in kitty or other native Wayland apps).
+# Fix: clear GPaste's shortcuts and bind GNOME custom shortcuts that ask the GPaste
+# daemon over D-Bus to show its history; the GPaste shell extension then opens its
+# panel menu. Needs the extension enabled (log out and back in after installing it):
+#   gnome-extensions enable GPaste@gnome-shell-extensions.gnome.org
+# Don't run another clipboard manager extension (e.g. Pano) alongside it.
 if gsettings list-schemas | grep -qx org.gnome.GPaste; then
-    gsettings set org.gnome.GPaste show-history '<Super>v'
+    gsettings set org.gnome.GPaste show-history ''
+    gsettings set org.gnome.GPaste launch-ui ''
+
+    MK=org.gnome.settings-daemon.plugins.media-keys
+    CK_DIR=/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings
+    GPASTE_SHOW='gdbus call --session --dest org.gnome.GPaste --object-path /org/gnome/GPaste --method org.gnome.GPaste2.ShowHistory'
+    custom_key() {   # custom_key ID NAME BINDING COMMAND: create or update, keep other custom shortcuts
+        local path="$CK_DIR/$1/" list
+        gsettings set "$MK.custom-keybinding:$path" name "$2"
+        gsettings set "$MK.custom-keybinding:$path" binding "$3"
+        gsettings set "$MK.custom-keybinding:$path" command "$4"
+        list=$(gsettings get $MK custom-keybindings)
+        [[ "$list" == *"'$path'"* ]] && return 0
+        if [[ "$list" == "@as []" || "$list" == "[]" ]]; then list="['$path']"; else list="${list%]}, '$path']"; fi
+        gsettings set $MK custom-keybindings "$list"
+    }
+    custom_key gpaste-1 'GPaste history'       '<Super>v'                 "$GPASTE_SHOW"
+    custom_key gpaste-2 'GPaste history (alt)' '<Super><Control><Shift>v' "$GPASTE_SHOW"
 fi
 
 # Super+E: open home folder
