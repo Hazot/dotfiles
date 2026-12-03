@@ -27,7 +27,7 @@ command -v gio >/dev/null 2>&1 && alias files='gio open'
 # update and upgrade packages for ubuntu
 updapack() {
     sudo apt update
-    apt list --upgradable
+    APT_PAGER=cat apt list --upgradable
     sudo apt upgrade -y
 }
 
