@@ -1,0 +1,65 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 2,
+  "final_space": true,
+  "console_title_template": "{{ .UserName }}@{{ .HostName }}: {{ .PWD }}",
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "lightBlue",
+          "template": "<b>{{ .Path }}</b> ",
+          "properties": {
+            "style": "full",
+            "home_icon": "~"
+          }
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "#5FD700",
+          "template": "{{ .HEAD }}{{ if gt .Behind 0 }} <#5FD700>⇣{{ .Behind }}</>{{ end }}{{ if gt .Ahead 0 }}{{ if eq .Behind 0 }} {{ end }}<#5FD700>⇡{{ .Ahead }}</>{{ end }}{{ if gt .StashCount 0 }} <#5FD700>*{{ .StashCount }}</>{{ end }}{{ if gt .Working.Unmerged 0 }} <#FF0000>~{{ .Working.Unmerged }}</>{{ end }}{{ if .Staging.Changed }} <#D7AF00>+{{ add .Staging.Added .Staging.Modified .Staging.Deleted .Staging.Moved }}</>{{ end }}{{ if gt (add .Working.Modified .Working.Deleted) 0 }} <#D7AF00>!{{ add .Working.Modified .Working.Deleted }}</>{{ end }}{{ if gt .Working.Untracked 0 }} <#00AFFF>?{{ .Working.Untracked }}</>{{ end }} ",
+          "properties": {
+            "fetch_status": true,
+            "fetch_stash_count": true,
+            "branch_icon": " "
+          }
+        },
+        {
+          "type": "python",
+          "style": "plain",
+          "foreground": "#00AFAF",
+          "template": "({{ .Venv }}) ",
+          "properties": {
+            "display_mode": "environment",
+            "fetch_virtual_env": true,
+            "fetch_version": false
+          }
+        },
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "#87875F",
+          "template": "{{ .FormattedMs }} ",
+          "properties": {
+            "threshold": 3000,
+            "style": "austin"
+          }
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#5FD700",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#FF0000{{ end }}"
+          ],
+          "template": "❯"
+        }
+      ]
+    }
+  ]
+}

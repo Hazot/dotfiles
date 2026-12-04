@@ -15,7 +15,7 @@ LINK_ONLY=0
 # Files in the repo that are not linked into ~
 EXCLUDE=(
     install.sh minimal_install.sh update.sh README.md LICENSE .gitignore
-    linux/% macos/% .github/% .config/wsl/% .config/shell/local.sh.example
+    linux/% macos/% windows/% .github/% .config/wsl/% .config/shell/local.sh.example
     .config/karabiner/%
 )
 
