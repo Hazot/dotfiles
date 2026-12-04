@@ -11,7 +11,7 @@ KEYBOARD=org.gnome.desktop.peripherals.keyboard
 # Keyboard repeat: delay before repeat starts and interval between repeats, both in ms
 gsettings set $KEYBOARD repeat true
 gsettings set $KEYBOARD delay 200
-gsettings set $KEYBOARD repeat-interval 15
+gsettings set $KEYBOARD repeat-interval 19
 
 # Mouse: speed goes from -1 to 1, flat means no acceleration
 gsettings set $MOUSE speed 0.075
