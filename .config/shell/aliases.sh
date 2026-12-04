@@ -96,3 +96,6 @@ alias julab="jupyter lab --no-browser"
 # Python
 alias sov='source .venv/bin/activate'
 alias dc='deactivate'
+
+# Aliases dropped by other config repos (e.g. ai-config-work -> claude.sh). No-op if the folder is absent.
+for _ai_f in "$HOME"/.config/ai-config/shell.d/*.sh; do [ -r "$_ai_f" ] && . "$_ai_f"; done; unset _ai_f
