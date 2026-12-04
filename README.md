@@ -40,7 +40,8 @@ core packages, zsh plugins + powerlevel10k, tpm, Neovim (+ ripgrep, fd, node, `H
 `Hazot/sioyek`, dev extras (rustup, uv, pixi, pipx), zsh as default shell.
 Repos are only cloned when missing, never pulled or overwritten.
 
-Pull the latest config later, from this repo, `Hazot/nvim` and `Hazot/sioyek`:
+Pull the latest config later, from this repo, `Hazot/nvim`, `Hazot/sioyek` and
+my private AI tools config (in `~/Agents/ai-config`, skipped where it isn't cloned):
 
 ```sh
 ~/dotfiles/update.sh         # or: dfu
@@ -48,7 +49,10 @@ Pull the latest config later, from this repo, `Hazot/nvim` and `Hazot/sioyek`:
 
 A repo is skipped when it has uncommitted changes or is not on `main`, and a pull that
 would need a merge is left alone. Files the pull added are then linked into `~`
-(`install.sh --link`). Packages, plugins and the GNOME scripts are not updated.
+(`install.sh --link`). When ai-config got new commits, its `install.sh` runs too, so
+`~/.claude/CLAUDE.md` is re-rendered. Packages, plugins and the GNOME scripts are not updated.
+On Windows, `dfu` runs `windows/update.ps1`, which does the same (ai-config's installer
+through Git Bash).
 
 ## Manual steps after install
 
