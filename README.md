@@ -141,7 +141,24 @@ Symlinks need Developer Mode, so the installer avoids them:
 It then offers, through winget: core tools (git, gh, jq, ripgrep, fd, node, uv), the prompt
 (Oh My Posh with `windows/prompt.omp.json`, PSReadLine 2.2+ for zsh-autosuggestions-style
 history suggestions, CaskaydiaCove Nerd Font), Neovim +
-`Hazot/nvim` in `%LOCALAPPDATA%\nvim`, and ruff + commitizen with `uv tool install`.
+`Hazot/nvim` in `%LOCALAPPDATA%\nvim`, ruff + commitizen with `uv tool install`, and the
+keyboard setup below.
+
+Keyboard, the same behavior as the GNOME scripts (both also run on their own, no admin):
+
+```powershell
+& "$HOME\dotfiles\windows\keyboard_settings.ps1"   # repeat 200 ms / 15 ms (-Show, -Reset)
+& "$HOME\dotfiles\windows\keybinds.ps1"            # Ctrl+Win+hjkl tiling, +Shift other monitor (-Uninstall, -NoRestart)
+```
+
+- **Repeat:** the Control Panel sliders stop at ~250 ms / ~30 per second, so
+  `keyboard_settings.ps1` uses FilterKeys, which takes exact milliseconds.
+- **Tiling:** `keybinds.ps1` adds PowerToys Keyboard Manager remaps (`Ctrl+Win+hjkl` sends
+  `Win+Arrow`) and frees H/J/K/L from Windows' own shortcuts (voice typing, Cast, Live
+  Captions) with `DisabledHotkeys`. `Win+L` still locks. It restarts PowerToys and Explorer.
+- **Differences from GNOME:** Windows can't move a window to a monitor above or below, so
+  `Shift+Ctrl+Win+j/k` stretch or restore the window's height instead. There is no Caps Lock
+  layer or `Super+Alt+h/l` workspace keys on Windows yet.
 Machine-specific PowerShell settings go in `~/.config/shell/local.ps1`, secrets in
 `~/.config/keys.ps1` (both untracked).
 
@@ -176,7 +193,7 @@ git -C ~/dotfiles sparse-checkout set --no-cone /minimal_install.sh /.bashrc /.b
 .config/karabiner/           macOS only, the whole folder is linked (Karabiner rewrites the file)
 .claude/settings.json        Claude Code: status line, env (scroll speed, telemetry off)
 linux/gnome_*.sh             GNOME settings and keybinds, run by hand (see above)
-windows/                     PowerShell profile, Oh My Posh theme, install.ps1, update.ps1 (not linked on Linux/macOS)
+windows/                     PowerShell profile, Oh My Posh theme, install.ps1, update.ps1, keyboard scripts (not linked on Linux/macOS)
 ```
 
 Secrets go in `~/.config/keys.sh` (untracked). When an installer appends lines to

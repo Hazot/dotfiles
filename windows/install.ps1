@@ -157,4 +157,14 @@ if (Confirm-Group 'Install Python CLI tools with uv (ruff, commitizen)?') {
     }
 }
 
+if (Confirm-Group 'Keyboard: 200/15 ms repeat, Ctrl+Win+hjkl tiling via PowerToys (restarts PowerToys and Explorer)?') {
+    $powerToys = @("$env:LOCALAPPDATA\PowerToys\PowerToys.exe", "$env:ProgramFiles\PowerToys\PowerToys.exe") |
+        Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    if ($powerToys) { Write-Host 'already installed: PowerToys' }
+    else { winget install --id Microsoft.PowerToys -e --silent --accept-source-agreements --accept-package-agreements }
+    foreach ($script in 'keyboard_settings.ps1', 'keybinds.ps1') {
+        try { & (Join-Path $PSScriptRoot $script) } catch { Write-Warning "$script failed: $_" }
+    }
+}
+
 Write-Info 'Done. Open a new PowerShell window to load the profile (winget PATH changes need one too).'
