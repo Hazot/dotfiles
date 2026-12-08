@@ -31,13 +31,19 @@ updapack() {
     sudo apt upgrade -y
 }
 
-# Stay awake with the lid closed: for a command, or until Ctrl-C
+# Stay awake with the lid closed: for a command, or until Ctrl-C.
+# The screen still blanks and locks when idle, which doesn't stop anything running.
+# --screen also keeps it on and unlocked while idle (the laptop panel still turns off with the lid closed).
+# Check: /sys/power/suspend_stats/success must not change while awake runs.
 awake() {
-    local what="sleep:idle:handle-lid-switch"
-    if (($#)); then
-        systemd-inhibit --what=$what --why="awake: $*" "$@"
-    else
-        echo "Staying awake (lid close ignored). Ctrl-C to stop."
-        systemd-inhibit --what=$what --why="awake" sleep infinity
+    local screen=0
+    if [[ $1 == --screen ]]; then screen=1; shift; fi
+    local why="awake${*:+: $*}"
+    if ! (($#)); then
+        echo "Staying awake (lid close ignored$( ((screen)) && echo ", screen kept on")). Ctrl-C to stop."
+        set -- sleep infinity
     fi
+    local cmd=(systemd-inhibit --what=sleep:idle:handle-lid-switch --why="$why" "$@")
+    ((screen)) && cmd=(gnome-session-inhibit --inhibit=idle --reason="$why" "${cmd[@]}")
+    "${cmd[@]}"
 }
