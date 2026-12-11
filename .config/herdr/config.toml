@@ -74,7 +74,8 @@ type = "shell"
 command = "~/.config/herdr/scripts/focus-tab 10"
 
 [ui.toast]
-delivery = "system"
+# In-app toasts only, no macOS notifications
+delivery = "herdr"
 
 [ui]
 status_indicators = "symbols"
