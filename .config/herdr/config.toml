@@ -47,6 +47,13 @@ close_pane = "prefix+x"
 zoom = "prefix+z"
 copy_mode = "prefix+["
 
+# Resize. tmux: prefix+Ctrl+arrows. prefix+r enters resize mode (arrows repeat, Esc exits)
+resize_mode = "prefix+r"
+resize_pane_left = "prefix+ctrl+left"
+resize_pane_down = "prefix+ctrl+down"
+resize_pane_up = "prefix+ctrl+up"
+resize_pane_right = "prefix+ctrl+right"
+
 # tmux: R reloads the config
 reload_config = "prefix+shift+r"
 
