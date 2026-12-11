@@ -87,7 +87,8 @@ otherwise on GNOME itself. Keep the extension disabled to use GNOME's tiling.
 ### Caps Lock navigation layer
 
 Tap Caps for Esc. Hold Caps with `h`/`j`/`k`/`l` for arrows, `u`/`d` for Page Up/Down,
-and `a`/`e` (or vim-like `0`/`4`) for Home/End. Same layer on both OSes:
+and `a`/`e` (or vim-like `0`/`4`) for line start/end. Every remap and shortcut, per OS, is
+listed in [KEYBOARD.md](KEYBOARD.md). Same layer on both OSes:
 
 ```sh
 # Ubuntu: installs keyd, copies linux/keyd.conf to /etc/keyd/ (needs sudo)
@@ -183,6 +184,7 @@ git -C ~/dotfiles sparse-checkout set --no-cone /minimal_install.sh /.bashrc /.b
 ## Layout
 
 ```
+KEYBOARD.md                  every key remap and shortcut, per OS (update with the configs)
 .zshrc / .bashrc             interactive shells, both load ~/.config/shell/*
 .profile / .bash_profile     login shells (env only, then .bashrc)
 .config/shell/env.sh         PATH and exports (POSIX sh, every entry guarded)

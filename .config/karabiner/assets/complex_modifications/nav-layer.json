@@ -2,7 +2,7 @@
   "title": "Caps Lock navigation layer (same as linux/keyd.conf)",
   "rules": [
     {
-      "description": "Tap Caps = Esc, hold Caps + hjkl = arrows, u/d = PgUp/PgDn, a/e/0/4 = Home/End",
+      "description": "Tap Caps = Esc, hold Caps + hjkl = arrows, u/d = page, a/e/0/4 = line start/end (Home/End/PgUp/PgDn in terminals and editors, Cmd/Option+arrows elsewhere)",
       "manipulators": [
         {
           "type": "basic",
@@ -135,6 +135,15 @@
               "type": "variable_if",
               "name": "nav_layer",
               "value": 1
+            },
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^net\\.kovidgoyal\\.kitty$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.sublimetext\\.4$"
+              ]
             }
           ],
           "from": {
@@ -161,6 +170,41 @@
             }
           ],
           "from": {
+            "key_code": "u",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "page_up",
+              "modifiers": [
+                "left_option"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "nav_layer",
+              "value": 1
+            },
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^net\\.kovidgoyal\\.kitty$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.sublimetext\\.4$"
+              ]
+            }
+          ],
+          "from": {
             "key_code": "d",
             "modifiers": {
               "optional": [
@@ -181,6 +225,41 @@
               "type": "variable_if",
               "name": "nav_layer",
               "value": 1
+            }
+          ],
+          "from": {
+            "key_code": "d",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "page_down",
+              "modifiers": [
+                "left_option"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "nav_layer",
+              "value": 1
+            },
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^net\\.kovidgoyal\\.kitty$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.sublimetext\\.4$"
+              ]
             }
           ],
           "from": {
@@ -207,6 +286,41 @@
             }
           ],
           "from": {
+            "key_code": "a",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "nav_layer",
+              "value": 1
+            },
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^net\\.kovidgoyal\\.kitty$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.sublimetext\\.4$"
+              ]
+            }
+          ],
+          "from": {
             "key_code": "e",
             "modifiers": {
               "optional": [
@@ -227,6 +341,41 @@
               "type": "variable_if",
               "name": "nav_layer",
               "value": 1
+            }
+          ],
+          "from": {
+            "key_code": "e",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "nav_layer",
+              "value": 1
+            },
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^net\\.kovidgoyal\\.kitty$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.sublimetext\\.4$"
+              ]
             }
           ],
           "from": {
@@ -253,6 +402,41 @@
             }
           ],
           "from": {
+            "key_code": "0",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "nav_layer",
+              "value": 1
+            },
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": [
+                "^net\\.kovidgoyal\\.kitty$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.VSCode$",
+                "^com\\.sublimetext\\.4$"
+              ]
+            }
+          ],
+          "from": {
             "key_code": "4",
             "modifiers": {
               "optional": [
@@ -263,6 +447,32 @@
           "to": [
             {
               "key_code": "end"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "nav_layer",
+              "value": 1
+            }
+          ],
+          "from": {
+            "key_code": "4",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow",
+              "modifiers": [
+                "left_command"
+              ]
             }
           ]
         }
