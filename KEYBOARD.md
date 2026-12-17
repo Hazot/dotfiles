@@ -86,5 +86,7 @@ Captions). Win+L still locks.
 ## Apps
 
 - tmux: prefix is Ctrl+Space; bindings in `.config/tmux/cheatsheet.md`
-- herdr: mirrors tmux, `.config/herdr/config.toml`
-- kitty: `.config/kitty/kitty.conf`, `.config/kitty/linux.conf`
+- herdr: mirrors tmux, `.config/herdr/config.toml`. Extras: `prefix+a` / `prefix+shift+a`
+  next / previous agent, `prefix+f` nvim file picker in a new pane to the right
+- kitty: `.config/kitty/kitty.conf`, `.config/kitty/macos.conf`, `.config/kitty/linux.conf`. `Cmd+E` (macOS) or `Alt+E` (Linux)
+  labels the file paths on screen and opens the chosen one in nvim, in a herdr pane to the right

@@ -1,0 +1,42 @@
+#!/bin/sh
+# Open nvim in a new herdr pane to the right of the focused one.
+#   open-in-nvim                     Snacks file picker in the pane's folder (herdr prefix+f)
+#   open-in-nvim PATH[:LINE[:COL]]   that file, at that line (kitty hints: Ctrl+Shift+P then E)
+# Relative paths resolve against the focused pane's folder. The pane closes when nvim exits.
+set -eu
+# kitty runs this without the shell's PATH
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+herdr=${HERDR_BIN_PATH:-herdr}
+
+# herdr passes the focused pane to custom commands; kitty doesn't, so ask herdr
+pane=${HERDR_ACTIVE_PANE_ID:-}
+cwd=${HERDR_ACTIVE_PANE_CWD:-}
+if [ -z "$pane" ]; then
+    focused=$("$herdr" pane list | jq -r '
+        [.result.panes[] | select(.focused)][0] // empty
+        | "\(.pane_id)\t\(.foreground_cwd // .cwd // "")"')
+    [ -n "$focused" ] || exit 1
+    pane=$(printf '%s' "$focused" | cut -f1)
+    cwd=$(printf '%s' "$focused" | cut -f2)
+fi
+[ -d "$cwd" ] || cwd=$HOME
+
+quote() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
+
+if [ $# -eq 0 ]; then
+    cmd="exec nvim $(quote '+lua Snacks.picker.files()')"
+else
+    # Drop what hints pick up around a path: file://, quotes, backticks, brackets, trailing punctuation
+    target=$(printf '%s' "$1" | sed -E "s#^file://##; s/^[\"'\`(<[]+//; s/[\"'\`)>,.;]+\$//; s/]+\$//")
+    line=$(printf '%s' "$target" | sed -nE 's/^[^:]*:([0-9]+)(:[0-9]+)?$/\1/p')
+    file=$(printf '%s' "$target" | sed -E 's/(:[0-9]+){1,2}$//')
+    case $file in
+        "~/"*) file="$HOME/${file#\~/}" ;;
+        /*) ;;
+        *) file="$cwd/$file" ;;
+    esac
+    cmd="exec nvim${line:+ +$line} $(quote "$file")"
+fi
+
+new=$("$herdr" pane split "$pane" --direction right --cwd "$cwd" --focus | jq -r '.result.pane.pane_id')
+"$herdr" pane run "$new" "$cmd" >/dev/null

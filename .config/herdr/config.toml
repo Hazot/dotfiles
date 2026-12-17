@@ -84,6 +84,13 @@ key = "prefix+0"
 type = "shell"
 command = "~/.config/herdr/scripts/focus-tab 10"
 
+# prefix+f: nvim with the Snacks file picker, in a new pane to the right
+[[keys.command]]
+key = "prefix+f"
+type = "shell"
+command = "~/.config/herdr/scripts/open-in-nvim"
+description = "pick a file and open it in nvim (right pane)"
+
 [ui.toast]
 # In-app toasts only, no macOS notifications
 delivery = "herdr"
