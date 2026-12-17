@@ -74,10 +74,9 @@ navigate_pane_down = "shift+j"
 navigate_pane_up = "shift+k"
 navigate_pane_right = "shift+l"
 
-# Agent panel: a/A cycle through agents, alt+1..9 jumps to one (panel order)
+# Agent panel: a/A cycle through agents (panel order)
 next_agent = "prefix+a"
 previous_agent = "prefix+shift+a"
-focus_agent = "prefix+alt+1..9"
 
 # switch_tab only accepts 1..9, so prefix+0 goes to tab 10 through a script.
 [[keys.command]]
